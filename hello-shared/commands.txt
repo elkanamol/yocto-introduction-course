@@ -1,0 +1,14 @@
+# Run from the repository root in Bash.
+# The aarch64-linux- toolchain must be on PATH.
+cd hello-shared
+export CROSS_COMPILE=aarch64-linux-
+"${CROSS_COMPILE}gcc" --version
+make clean
+make
+file hello libmessage.so
+"${CROSS_COMPILE}readelf" -d hello | grep NEEDED
+"${CROSS_COMPILE}readelf" --dyn-syms -W hello | grep print_message
+"${CROSS_COMPILE}readelf" --dyn-syms -W libmessage.so | grep print_message
+"${CROSS_COMPILE}readelf" --dyn-syms -W libmessage.so | grep -E 'puts|printf'
+"${CROSS_COMPILE}readelf" -d libmessage.so | grep NEEDED
+"${CROSS_COMPILE}readelf" -d hello | grep -E 'RPATH|RUNPATH'
